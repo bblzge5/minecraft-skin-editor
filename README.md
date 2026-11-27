@@ -21,7 +21,7 @@
 
 [![Release](https://img.shields.io/github/v/release/bblzge5/minecraft-skin-editor?color=5b8cff)](https://github.com/bblzge5/minecraft-skin-editor/releases/latest)
 
-到 [Releases](https://github.com/bblzge5/minecraft-skin-editor/releases/latest) 下载 `SkinEditor-1.1.0.exe`（约 948 KB），
+到 [Releases](https://github.com/bblzge5/minecraft-skin-editor/releases/latest) 下载 `SkinEditor-1.1.1.exe`（约 966 KB），
 双击即用：免安装、不需要 Node.js、不联网。首次运行如遇 SmartScreen 提示，点「更多信息 → 仍要运行」。
 
 ## 怎么运行
@@ -53,6 +53,7 @@ powershell -ExecutionPolicy Bypass -File build-exe.ps1
 - **2D / 3D 同步绘制**：左边 3D 模型、右边 64×64 纹理，在哪边画另一边立刻更新。
   顶部可以切换「3D」「分屏」「2D」三种视图。
 - **深色 / 浅色主题**：右上角月亮/太阳按钮一键切换，默认跟随系统，选择会记住。
+- **三语界面**：中文 / English / 日本語，右上角切换，默认跟随浏览器语言，选择会记住；启动窗口也支持三语。
 - **2D 缩放平移**：滚轮以鼠标为中心缩放（最大 16 倍），右键 / 中键 / 空格 + 拖动平移，双击或 ⤢ 还原。
 - **图层一键开关**：「皮肤图层」卡片右上角的内层 / 外层按钮，一次性显示或隐藏全部对应图层。
 - **区块标注**：2D 视图里每个部位都画了边框和名字（内层粉色、外层蓝色，如「头前」「身左」「外右臂上」），
@@ -102,6 +103,12 @@ skin-editor/
 ```
 
 ## 更新日志
+
+### v1.1.1
+- 新增**中文 / English / 日本語**三语界面，右上角切换，默认跟随浏览器语言
+- 启动窗口同样支持三语（跟随系统语言，也可在窗口内点 中文 / English / 日本語 切换）
+- 修复启动窗口版本行中文乱码的问题
+- 界面文案全部走 `src/i18n.js`，方便继续加语言
 
 ### v1.1.0
 - 新增**浅色主题**，右上角一键切换深色 / 浅色，默认跟随系统，选择会保存

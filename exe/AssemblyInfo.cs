@@ -5,5 +5,5 @@ using System.Reflection;
 [assembly: AssemblyProduct("Minecraft Skin Editor")]
 [assembly: AssemblyCompany("DeepSeek")]
 [assembly: AssemblyCopyright("Copyright © 2026 DeepSeek")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyFileVersion("1.1.1.0")]

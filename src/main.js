@@ -12,9 +12,9 @@ import {
   LAYOUT,
   faceRects,
   partBox,
-  PART_LABELS,
 } from './skin.js';
 import { SkinModel } from './model.js';
+import { translate } from './i18n.js';
 
 /* ------------------------------------------------------------------ */
 /* 状态                                                                */
@@ -34,6 +34,7 @@ const state = {
   symmetry: false,
   viewMode: 'split',
   theme: 'dark',
+  lang: 'zh',
   texSize: SKIN_SIZE,
   annotations: true,
   visible: {},
@@ -71,8 +72,10 @@ function scaleRect(r) {
   return { x: r.x * k, y: r.y * k, w: r.w * k, h: r.h * k };
 }
 
-const FACE_NAMES = ['前', '后', '右', '左', '上', '下'];
-const PART_SHORT = { head: '头', torso: '身', rArm: '右臂', lArm: '左臂', rLeg: '右腿', lLeg: '左腿' };
+const FACE_KEYS = ['face.front', 'face.back', 'face.right', 'face.left', 'face.top', 'face.bottom'];
+const PART_KEYS = { head: 'part.head', torso: 'part.torso', rArm: 'part.rArm', lArm: 'part.lArm', rLeg: 'part.rLeg', lLeg: 'part.lLeg' };
+
+const t = (key, params) => translate(state.lang, key, params);
 
 /** 2D 视图的区块标注（当前纹理尺寸下的像素坐标） */
 let annotations = [];
@@ -87,7 +90,8 @@ function rebuildRectMap() {
     for (const layer of ['base', 'overlay']) {
       faceRects(partBox(id, state.modelType, layer)).forEach((unitRect, i) => {
         const r = scaleRect(unitRect);
-        annotations.push({ rect: r, label: PART_SHORT[id] + FACE_NAMES[i], overlay: layer === 'overlay' });
+        const joiner = state.lang === 'en' ? ' ' : '';
+        annotations.push({ rect: r, label: t(PART_KEYS[id]) + joiner + t(FACE_KEYS[i]), overlay: layer === 'overlay' });
         const x0 = Math.round(r.x);
         const y0 = Math.round(r.y);
         const x1 = Math.round(r.x + r.w);
@@ -488,12 +492,12 @@ function onPointerUp(e) {
 function pickColorAt(px, py) {
   const picked = skin.pick(px, py);
   if (picked.alpha === 0) {
-    toast('这里没有颜色（透明像素）');
+    toast(t('toast.noColor'));
     return;
   }
   setColor(picked.hex);
   if (picked.alpha < 0.99) setOpacity(picked.alpha);
-  toast('已吸取颜色 ' + picked.hex.toUpperCase());
+  toast(t('toast.picked', { hex: picked.hex.toUpperCase() }));
 }
 
 viewCanvas.addEventListener('pointerdown', onPointerDown);
@@ -645,7 +649,7 @@ function drawEditor() {
 
       // 文字标签（放得下才画，避免溢出）
       const fontSize = Math.max(8, Math.min(11, Math.round(scale * 1.1)));
-      const candidates = a.overlay ? ['外' + a.label, a.label] : [a.label];
+      const candidates = a.overlay ? [t('annot.overlay') + a.label, a.label] : [a.label];
       let drawn = false;
       for (const text of candidates) {
         for (const fs of [fontSize, 8, 7]) {
@@ -922,10 +926,10 @@ function applyHexInput() {
   if (/^[0-9a-f]{3}$/i.test(v)) v = v.split('').map((c) => c + c).join('');
   if (/^[0-9a-f]{6}$/i.test(v)) {
     setColor('#' + v.toLowerCase());
-    toast('颜色已更新 ' + state.color.toUpperCase());
+    toast(t('toast.colorUpdated', { hex: state.color.toUpperCase() }));
   } else {
     hexInput.value = state.color.slice(1).toUpperCase();
-    toast('请输入 6 位十六进制颜色，例如 FF8800');
+    toast(t('toast.hexInvalid'));
   }
   hexInput.blur();
 }
@@ -1035,7 +1039,7 @@ const btnSymmetry = document.getElementById('btnSymmetry');
 function setSymmetry(on) {
   state.symmetry = on;
   btnSymmetry.classList.toggle('on', on);
-  btnSymmetry.querySelector('span').textContent = on ? '开启' : '关闭';
+  btnSymmetry.querySelector('span').textContent = on ? t('sym.on') : t('sym.off');
   scheduleSave();
 }
 btnSymmetry.addEventListener('click', () => setSymmetry(!state.symmetry));
@@ -1103,7 +1107,7 @@ function buildPartsList() {
     row.className = 'part-row';
     const name = document.createElement('span');
     name.className = 'part-name';
-    name.textContent = PART_LABELS[id];
+    name.textContent = t(PART_KEYS[id]);
     row.appendChild(name);
 
     const toggles = document.createElement('div');
@@ -1112,8 +1116,8 @@ function buildPartsList() {
     for (const layer of ['base', 'overlay']) {
       const btn = document.createElement('button');
       btn.className = 'part-toggle' + (state.visible[id][layer] ? ' on' : '');
-      btn.textContent = layer === 'base' ? '内层' : '外层';
-      btn.title = layer === 'base' ? '显示/隐藏内层' : '显示/隐藏外层';
+      btn.textContent = layer === 'base' ? t('layers.base') : t('layers.overlay');
+      btn.title = layer === 'base' ? t('layer.base.title') : t('layer.overlay.title');
       btn.addEventListener('click', () => {
         state.visible[id][layer] = !state.visible[id][layer];
         btn.classList.toggle('on', state.visible[id][layer]);
@@ -1181,7 +1185,7 @@ function setTextureSize(size, options = {}) {
   updateHistoryButtons();
   dirty = true;
   edDirty = true;
-  if (!options.silent) toast('画布已切换为 ' + next + '×' + next);
+  if (!options.silent) toast(t('toast.sizeSwitched', { size: next }));
   scheduleSave();
 }
 
@@ -1204,11 +1208,11 @@ document.getElementById('btnUndo').addEventListener('click', undo);
 document.getElementById('btnRedo').addEventListener('click', redo);
 
 document.getElementById('btnNew').addEventListener('click', () => {
-  if (!window.confirm('清空当前皮肤并新建一张空白皮肤？')) return;
+  if (!window.confirm(t('confirm.newSkin'))) return;
   pushUndo();
   skin.clear();
   afterTextureChange();
-  toast('已新建空白皮肤');
+  toast(t('toast.newSkin'));
 });
 
 const fileInput = document.getElementById('fileInput');
@@ -1224,10 +1228,10 @@ fileInput.addEventListener('change', async () => {
     pushUndo();
     skin.loadFromCanvas(normalized.canvas);
     afterTextureChange();
-    toast('已导入皮肤：' + file.name + '（' + normalized.size + '×' + normalized.size + '）');
+    toast(t('toast.imported', { name: file.name, size: normalized.size }));
   } catch (err) {
     console.error(err);
-    toast('导入失败，请换一张 PNG 图片');
+    toast(t('toast.importFailed'));
   } finally {
     fileInput.value = '';
   }
@@ -1244,7 +1248,7 @@ document.getElementById('btnExport').addEventListener('click', () => {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    toast('已下载 64×64 皮肤 PNG');
+    toast(t('toast.exported', { size: TEX_SIZE }));
   }, 'image/png');
 });
 
@@ -1285,6 +1289,7 @@ function save() {
           symmetry: state.symmetry,
           viewMode: state.viewMode,
           theme: state.theme,
+          lang: state.lang,
           texSize: state.texSize,
           annotations: state.annotations,
           brushSize: state.brushSize,
@@ -1337,6 +1342,7 @@ function loadSaved() {
       setTool(TOOLS.includes(s.tool) ? s.tool : 'brush');
       setViewMode(['3d', '2d', 'split'].includes(s.viewMode) ? s.viewMode : 'split');
       if (s.theme) applyTheme(s.theme, false);
+      if (s.lang) applyLanguage(s.lang, false);
     }
     if (data.skin) {
       const img = new Image();
@@ -1421,6 +1427,39 @@ document.getElementById('resetView').addEventListener('click', () => {
 });
 
 /* ------------------------------------------------------------------ */
+/* 界面语言（中文 / English / 日本語）                                  */
+/* ------------------------------------------------------------------ */
+
+const langSelect = document.getElementById('langSelect');
+
+function applyLanguage(lang, saveIt = true) {
+  state.lang = ['zh', 'en', 'ja'].includes(lang) ? lang : 'zh';
+  document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : state.lang;
+  langSelect.value = state.lang;
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    el.title = t(el.dataset.i18nTitle);
+  });
+
+  rebuildRectMap(); // 区块标注文字跟着换语言
+  buildPartsList(); // 部位名 + 内层/外层按钮
+  setSymmetry(state.symmetry); // 开启 / 关闭
+  edDirty = true;
+  if (saveIt) scheduleSave();
+}
+
+langSelect.addEventListener('change', () => {
+  applyLanguage(langSelect.value);
+  toast(t('toast.lang', { lang: langSelect.options[langSelect.selectedIndex].text }));
+});
+
+/* ------------------------------------------------------------------ */
 /* 主题（深色 / 浅色）                                                  */
 /* ------------------------------------------------------------------ */
 
@@ -1436,7 +1475,7 @@ function applyTheme(theme, saveIt = true) {
 
 document.getElementById('btnTheme').addEventListener('click', () => {
   applyTheme(themeIsLight() ? 'dark' : 'light');
-  toast(themeIsLight() ? '已切换到浅色主题' : '已切换到深色主题');
+  toast(t(themeIsLight() ? 'toast.themeLight' : 'toast.themeDark'));
 });
 
 /* ------------------------------------------------------------------ */
@@ -1468,13 +1507,21 @@ function animate() {
 /* ------------------------------------------------------------------ */
 
 let savedTheme = null;
+let savedLang = null;
 try {
   const rawSaved = localStorage.getItem(SAVE_KEY);
-  if (rawSaved) savedTheme = JSON.parse(rawSaved).state?.theme || null;
+  if (rawSaved) {
+    const st = JSON.parse(rawSaved).state || {};
+    savedTheme = st.theme || null;
+    savedLang = st.lang || null;
+  }
 } catch (e) {
   /* ignore */
 }
 applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'), false);
+
+const sysLang = (navigator.language || 'zh').toLowerCase();
+applyLanguage(savedLang || (sysLang.startsWith('ja') ? 'ja' : sysLang.startsWith('zh') ? 'zh' : 'en'), false);
 
 setColor(state.color, false);
 setOpacity(1);
