@@ -10,6 +10,13 @@
 
 ![界面预览](preview.png)
 
+## 下载（Windows 单文件版）
+
+[![Release](https://img.shields.io/github/v/release/bblzge5/minecraft-skin-editor?color=5b8cff)](https://github.com/bblzge5/minecraft-skin-editor/releases/latest)
+
+到 [Releases](https://github.com/bblzge5/minecraft-skin-editor/releases/latest) 下载 `SkinEditor-1.0.0.exe`（约 941 KB），
+双击即用：免安装、不需要 Node.js、不联网。首次运行如遇 SmartScreen 提示，点「更多信息 → 仍要运行」。
+
 ## 怎么运行
 
 ```bash
