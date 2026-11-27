@@ -1,4 +1,4 @@
-# Build a single-file Windows exe: embeds dist/index.html and compiles Launcher.cs.
+﻿# Build a single-file Windows exe: embeds dist/index.html and compiles Launcher.cs.
 # Usage: powershell -ExecutionPolicy Bypass -File build-exe.ps1
 # Output: exe/SkinEditor.exe  (rename it freely, e.g. to the app's Chinese name)
 $ErrorActionPreference = 'Stop'
@@ -16,7 +16,7 @@ if (-not (Test-Path $csc)) { throw 'csc.exe not found (.NET Framework)' }
 
 Push-Location $here
 try {
-  & $csc /nologo /target:winexe '/out:SkinEditor.exe' /resource:index.html,SkinEditor.index.html /win32icon:icon.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll Launcher.cs
+  & $csc /nologo /target:winexe '/out:SkinEditor.exe' /resource:index.html,SkinEditor.index.html /win32icon:icon.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll Launcher.cs AssemblyInfo.cs
   if (-not (Test-Path 'SkinEditor.exe')) { throw 'compile failed' }
   $size = [math]::Round((Get-Item 'SkinEditor.exe').Length / 1KB)
   Write-Host ('OK -> ' + (Join-Path $here 'SkinEditor.exe') + '  (' + $size + ' KB)')

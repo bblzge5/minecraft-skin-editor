@@ -10,11 +10,18 @@
 
 ![界面预览](preview.png)
 
+<details>
+<summary>浅色主题预览</summary>
+
+![浅色主题](preview-light.png)
+
+</details>
+
 ## 下载（Windows 单文件版）
 
 [![Release](https://img.shields.io/github/v/release/bblzge5/minecraft-skin-editor?color=5b8cff)](https://github.com/bblzge5/minecraft-skin-editor/releases/latest)
 
-到 [Releases](https://github.com/bblzge5/minecraft-skin-editor/releases/latest) 下载 `SkinEditor-1.0.0.exe`（约 941 KB），
+到 [Releases](https://github.com/bblzge5/minecraft-skin-editor/releases/latest) 下载 `SkinEditor-1.1.0.exe`（约 948 KB），
 双击即用：免安装、不需要 Node.js、不联网。首次运行如遇 SmartScreen 提示，点「更多信息 → 仍要运行」。
 
 ## 怎么运行
@@ -45,6 +52,7 @@ powershell -ExecutionPolicy Bypass -File build-exe.ps1
 
 - **2D / 3D 同步绘制**：左边 3D 模型、右边 64×64 纹理，在哪边画另一边立刻更新。
   顶部可以切换「3D」「分屏」「2D」三种视图。
+- **深色 / 浅色主题**：右上角月亮/太阳按钮一键切换，默认跟随系统，选择会记住。
 - **2D 缩放平移**：滚轮以鼠标为中心缩放（最大 16 倍），右键 / 中键 / 空格 + 拖动平移，双击或 ⤢ 还原。
 - **图层一键开关**：「皮肤图层」卡片右上角的内层 / 外层按钮，一次性显示或隐藏全部对应图层。
 - **区块标注**：2D 视图里每个部位都画了边框和名字（内层粉色、外层蓝色，如「头前」「身左」「外右臂上」），
@@ -92,6 +100,17 @@ skin-editor/
 ├─ serve.mjs             ← 本地静态服务（127.0.0.1）
 └─ dist/index.html       ← 构建产物（git 忽略）
 ```
+
+## 更新日志
+
+### v1.1.0
+- 新增**浅色主题**，右上角一键切换深色 / 浅色，默认跟随系统，选择会保存
+- 2D 视图的棋盘格、网格线、笔刷描边同步适配两种主题
+- exe 补上版本信息（1.1.0，公司 DeepSeek）与启动窗口版本号
+
+### v1.0.0
+- 首个版本：2D/3D 同步绘制、64/128 尺寸、区块标注、缩放平移、内外层一键开关、
+  对称绘制、HSV 取色 + 渐变色、导入导出 PNG、单文件 exe
 
 ## 说明
 

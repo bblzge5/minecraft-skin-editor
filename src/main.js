@@ -33,6 +33,7 @@ const state = {
   grid: true,
   symmetry: false,
   viewMode: 'split',
+  theme: 'dark',
   texSize: SKIN_SIZE,
   annotations: true,
   visible: {},
@@ -515,18 +516,25 @@ viewCanvas.addEventListener(
 
 const edCanvas = document.getElementById('tex2dEditor');
 const edCtx = edCanvas.getContext('2d');
-const checker = (() => {
+function themeIsLight() {
+  return state.theme === 'light';
+}
+
+/** ???????????? */
+function makeCheckerPattern() {
   const c = document.createElement('canvas');
   c.width = 16;
   c.height = 16;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#1b1f28';
+  ctx.fillStyle = themeIsLight() ? '#e9edf4' : '#1b1f28';
   ctx.fillRect(0, 0, 16, 16);
-  ctx.fillStyle = '#232833';
+  ctx.fillStyle = themeIsLight() ? '#f5f8fc' : '#232833';
   ctx.fillRect(0, 0, 8, 8);
   ctx.fillRect(8, 8, 8, 8);
   return edCtx.createPattern(c, 'repeat');
-})();
+}
+
+let checker = makeCheckerPattern();
 
 const ed = { scale: 1, ox: 0, oy: 0, w: 0, h: 0, dpr: 1, hover: null };
 
@@ -608,7 +616,7 @@ function drawEditor() {
   edCtx.drawImage(skin.canvas, ox, oy, TEX_SIZE * scale, TEX_SIZE * scale);
 
   if (state.grid) {
-    edCtx.strokeStyle = 'rgba(255,255,255,0.13)';
+    edCtx.strokeStyle = themeIsLight() ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255,255,255,0.13)';
     edCtx.lineWidth = 1;
     edCtx.beginPath();
     for (let i = 0; i <= TEX_SIZE; i++) {
@@ -669,7 +677,7 @@ function drawEditor() {
       const size = state.brushSize;
       const sx = ed.hover.x - Math.floor((size - 1) / 2);
       const sy = ed.hover.y - Math.floor((size - 1) / 2);
-      edCtx.strokeStyle = 'rgba(255,255,255,0.9)';
+      edCtx.strokeStyle = themeIsLight() ? 'rgba(15, 23, 42, 0.85)' : 'rgba(255,255,255,0.9)';
       edCtx.lineWidth = 1;
       edCtx.strokeRect(ox + sx * scale + 0.5, oy + sy * scale + 0.5, size * scale - 1, size * scale - 1);
     }
@@ -1276,6 +1284,7 @@ function save() {
           grid: state.grid,
           symmetry: state.symmetry,
           viewMode: state.viewMode,
+          theme: state.theme,
           texSize: state.texSize,
           annotations: state.annotations,
           brushSize: state.brushSize,
@@ -1327,6 +1336,7 @@ function loadSaved() {
       setOpacity(typeof s.opacity === 'number' ? s.opacity : 1);
       setTool(TOOLS.includes(s.tool) ? s.tool : 'brush');
       setViewMode(['3d', '2d', 'split'].includes(s.viewMode) ? s.viewMode : 'split');
+      if (s.theme) applyTheme(s.theme, false);
     }
     if (data.skin) {
       const img = new Image();
@@ -1411,6 +1421,25 @@ document.getElementById('resetView').addEventListener('click', () => {
 });
 
 /* ------------------------------------------------------------------ */
+/* 主题（深色 / 浅色）                                                  */
+/* ------------------------------------------------------------------ */
+
+function applyTheme(theme, saveIt = true) {
+  state.theme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.style.colorScheme = state.theme;
+  checker = makeCheckerPattern();
+  if (typeof shadow !== 'undefined') shadow.material.opacity = state.theme === 'light' ? 0.5 : 1;
+  edDirty = true;
+  if (saveIt) scheduleSave();
+}
+
+document.getElementById('btnTheme').addEventListener('click', () => {
+  applyTheme(themeIsLight() ? 'dark' : 'light');
+  toast(themeIsLight() ? '已切换到浅色主题' : '已切换到深色主题');
+});
+
+/* ------------------------------------------------------------------ */
 /* 主循环                                                               */
 /* ------------------------------------------------------------------ */
 
@@ -1437,6 +1466,15 @@ function animate() {
 /* ------------------------------------------------------------------ */
 /* 启动                                                                 */
 /* ------------------------------------------------------------------ */
+
+let savedTheme = null;
+try {
+  const rawSaved = localStorage.getItem(SAVE_KEY);
+  if (rawSaved) savedTheme = JSON.parse(rawSaved).state?.theme || null;
+} catch (e) {
+  /* ignore */
+}
+applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'), false);
 
 setColor(state.color, false);
 setOpacity(1);

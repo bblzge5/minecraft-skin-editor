@@ -194,6 +194,13 @@ namespace SkinEditor
             hint.Location = new Point(22, 78);
             Controls.Add(hint);
 
+            Label ver = new Label();
+            ver.Text = "v1.1.0 ? ? DeepSeek ?? ? MIT ??";
+            ver.AutoSize = true;
+            ver.ForeColor = Color.FromArgb(139, 149, 167);
+            ver.Location = new Point(22, 96);
+            Controls.Add(ver);
+
             Button open = new Button();
             open.Text = "再次打开浏览器";
             open.Size = new Size(130, 32);

@@ -948,3 +948,162 @@ kbd {
     order: 1;
   }
 }
+
+
+/* ------------------------------ ?????? ------------------------------ */
+.icon-toggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--muted);
+  transition: 0.15s ease;
+}
+
+.icon-toggle:hover {
+  color: var(--text);
+  background: #232a36;
+}
+
+.icon-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-icon {
+  display: none;
+}
+
+:root[data-theme='light'] .theme-icon.sun {
+  display: block;
+}
+
+:root:not([data-theme='light']) .theme-icon.moon {
+  display: block;
+}
+
+/* ------------------------------ ???? ------------------------------ */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef1f7;
+  --panel: #ffffff;
+  --panel-2: #f7f9fd;
+  --line: #e3e8f1;
+  --text: #1a2130;
+  --muted: #5f6b80;
+  --accent: #3f74f5;
+  --accent-soft: rgba(63, 116, 245, 0.12);
+}
+
+:root[data-theme='light'] .topbar {
+  background: linear-gradient(180deg, #ffffff, #f5f8fd);
+}
+
+:root[data-theme='light'] .logo {
+  background: #eef2f8;
+  box-shadow: inset 0 0 0 1px #e0e7f2;
+}
+
+:root[data-theme='light'] .seg,
+:root[data-theme='light'] .zoom-group,
+:root[data-theme='light'] .sym-btn,
+:root[data-theme='light'] .hex-wrap,
+:root[data-theme='light'] .icon-btn,
+:root[data-theme='light'] .part-toggle,
+:root[data-theme='light'] kbd,
+:root[data-theme='light'] input[type='range'] {
+  background: #f2f5fa;
+  border-color: #dfe5f0;
+}
+
+:root[data-theme='light'] .icon-toggle:hover {
+  background: #e9eef7;
+}
+
+:root[data-theme='light'] .btn {
+  background: #f2f5fa;
+}
+
+:root[data-theme='light'] .btn:hover {
+  background: #e8edf7;
+  border-color: #d5dded;
+}
+
+:root[data-theme='light'] .btn.ghost {
+  background: transparent;
+}
+
+:root[data-theme='light'] .btn.primary,
+:root[data-theme='light'] .btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+:root[data-theme='light'] .stage {
+  background: radial-gradient(120% 90% at 50% 0%, #f2f6fd 0%, #e6ecf6 55%, #dbe3ef 100%);
+}
+
+:root[data-theme='light'] .pane-2d {
+  background: #f4f7fc;
+}
+
+:root[data-theme='light'] .stage-hint,
+:root[data-theme='light'] .view-buttons button,
+:root[data-theme='light'] .toast {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #dfe5f0;
+  color: var(--text);
+}
+
+:root[data-theme='light'] .view-buttons button:hover {
+  background: #eef2f9;
+}
+
+:root[data-theme='light'] .part-row + .part-row {
+  border-top-color: #eef1f7;
+}
+
+:root[data-theme='light'] .panel::-webkit-scrollbar-thumb {
+  background: #ccd6e5;
+}
+
+:root[data-theme='light'] .tool:hover {
+  background: #eef2f9;
+}
+
+:root[data-theme='light'] .tool.active {
+  background: var(--accent-soft);
+  border-color: rgba(63, 116, 245, 0.4);
+  color: #2f5fd0;
+}
+
+:root[data-theme='light'] .part-toggle.on,
+:root[data-theme='light'] .chip.on,
+:root[data-theme='light'] .sym-btn.on {
+  background: rgba(63, 116, 245, 0.12);
+  border-color: rgba(63, 116, 245, 0.4);
+  color: #2f5fd0;
+}
+
+:root[data-theme='light'] .seg button.active {
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(63, 116, 245, 0.45);
+}
+
+:root[data-theme='light'] .seg button:hover {
+  color: var(--text);
+}
+
+:root[data-theme='light'] .card {
+  background: #ffffff;
+}
+
+:root[data-theme='light'] .panel,
+:root[data-theme='light'] .center {
+  background: var(--bg);
+}
