@@ -1,0 +1,18 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.npm-cache/
+
+# 打包出来的 exe 与嵌入副本（用 build-exe.ps1 重新生成）
+exe/SkinEditor.exe
+exe/皮肤编辑器.exe
+exe/index.html
+
+# 本地分发包（与自己打包的产物重复）
+desktop-package/
+
+# 日志与临时文件
+*.log
+*.err
+.DS_Store
+Thumbs.db

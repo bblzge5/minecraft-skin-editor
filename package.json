@@ -1,0 +1,20 @@
+{
+  "name": "minecraft-skin-editor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "本地离线的 Minecraft 皮肤编辑器：2D/3D 同步绘制、64/128 尺寸、区块标注、无广告无联网",
+  "author": "DeepSeek",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node serve.mjs"
+  },
+  "devDependencies": {
+    "rollup": "^4.24.0",
+    "@rollup/plugin-node-resolve": "^15.3.0"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}
