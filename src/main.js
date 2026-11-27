@@ -929,7 +929,7 @@ function applySvFromEvent(e) {
   hsv.s = clamp01((e.clientX - r.left) / r.width);
   hsv.v = clamp01(1 - (e.clientY - r.top) / r.height);
   const { r: rr, g, b } = hsvToRgb(hsv.h, hsv.s, hsv.v);
-  setColor(rgbToHex(rr, g, b), true, false);
+  setColor(rgbToHex(rr, g, b), false, false);
 }
 
 function applyHueFromEvent(e) {
@@ -937,7 +937,14 @@ function applyHueFromEvent(e) {
   hsv.h = clamp01((e.clientY - r.top) / r.height) * 359.9;
   drawSvSquare();
   const { r: rr, g, b } = hsvToRgb(hsv.h, hsv.s, hsv.v);
-  setColor(rgbToHex(rr, g, b), true, false);
+  setColor(rgbToHex(rr, g, b), false, false);
+}
+
+/** 拖动结束时才把最终颜色记进「最近使用」，避免中间色刷屏 */
+function commitRecent(hex) {
+  state.recent = [hex, ...state.recent.filter((c) => c !== hex)].slice(0, 12);
+  renderRecent();
+  scheduleSave();
 }
 
 let svDragging = false;
@@ -952,7 +959,9 @@ svCanvas.addEventListener('pointermove', (e) => {
   if (svDragging) applySvFromEvent(e);
 });
 function endSv(e) {
+  const wasDragging = svDragging;
   svDragging = false;
+  if (wasDragging) commitRecent(state.color);
   if (e && e.pointerId !== undefined) releasePointer(svCanvas, e.pointerId);
 }
 svCanvas.addEventListener('pointerup', endSv);
@@ -967,7 +976,9 @@ hueCanvas.addEventListener('pointermove', (e) => {
   if (hueDragging) applyHueFromEvent(e);
 });
 function endHue(e) {
+  const wasDragging = hueDragging;
   hueDragging = false;
+  if (wasDragging) commitRecent(state.color);
   if (e && e.pointerId !== undefined) releasePointer(hueCanvas, e.pointerId);
 }
 hueCanvas.addEventListener('pointerup', endHue);
