@@ -6,7 +6,6 @@
 图层一键开关、对称绘制、渐变色取色面板……没有任何广告、统计脚本或联网请求，
 皮肤数据只保存在你自己的浏览器里。
 
-参考了 [mcskins.org/zh/skin-editor](https://mcskins.org/zh/skin-editor) 的功能点，但代码与素材全部独立实现。
 
 ![界面预览](preview.png)
 
